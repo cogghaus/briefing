@@ -1,0 +1,10 @@
+{
+  "name": "briefing",
+  "version": "0.1.0",
+  "description": "Draws Claude's replies as a briefing: summary, what needs you, slips and next always shown; detail folded.",
+  "author": { "name": "cogghaus" },
+  "homepage": "https://github.com/cogghaus/briefing",
+  "repository": "https://github.com/cogghaus/briefing",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

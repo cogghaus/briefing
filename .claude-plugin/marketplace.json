@@ -1,0 +1,6 @@
+{
+  "name": "briefing",
+  "owner": { "name": "cogghaus" },
+  "description": "The briefing mod: Claude's replies as a briefing, drawn in the desktop app.",
+  "plugins": [{ "name": "briefing", "source": "./" }]
+}

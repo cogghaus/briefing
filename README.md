@@ -1,0 +1,53 @@
+# briefing
+
+A Claude Code mod that makes Claude answer as a briefing, and draws that briefing in the desktop app.
+
+Every reply follows the same layout. What you need is always on top; the detail is there when you want to dig in.
+
+| Part | When it shows |
+| --- | --- |
+| READ FIRST | Only when something must be understood before anything else: an earlier mistake, data at risk, something that cannot be undone |
+| SUMMARY | Always, with the outcome: done, partial, waiting, blocked, failed, running or answer |
+| ANSWERS | When a question needs more than the summary |
+| REQUIRES YOUR ATTENTION | Only when you must decide or do something. Questions carry IDs (K1, K2...) and are repeated every reply until answered; steps say where they run (machine, tool, user, admin) |
+| SLIPS | When Claude broke one of your rules or a guard stopped it; leaked secrets are marked |
+| NEXT | Always |
+| WHAT I DID | Folded: one line per action, and what is not verified |
+| FACTS | Folded: what each ask rests on, checked or marked as inference |
+
+## What it does
+
+- **Adds the layout to Claude's instructions** in every session, so the replies are written this way wherever you read them.
+- **Draws the replies** in the Claude desktop app: icons on a rail down the left, a tinted panel with a warning triangle for what needs you, a panel for slips, and folded rows you click to open.
+- **Falls back to plain markdown** in a terminal and in the phone app, which does not let mods draw replies (the iPad app is likely the same). The layout is written to read well as text.
+
+## Install
+
+At the prompt of a terminal session:
+
+```
+/plugin install briefing --marketplace cogghaus/briefing
+```
+
+From a shell:
+
+```
+claude plugin install briefing --marketplace cogghaus/briefing
+```
+
+Answer `y` to add the marketplace, then pick a scope (user scope makes it work in every session).
+
+In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `cogghaus/briefing`, then **Add plugin**.
+
+## Develop
+
+```
+claude plugin validate .
+claude plugin test .
+```
+
+The layout rules live in `hooks/rules.ts`; the renderer reads exactly those headers, so change the two together.
+
+## License
+
+MIT
