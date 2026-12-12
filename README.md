@@ -39,6 +39,10 @@ Answer `y` to add the marketplace, then pick a scope (user scope makes it work i
 
 In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `cogghaus/briefing`, then **Add plugin**.
 
+## Regular Claude chat
+
+The mod runs only in Claude Code. For regular Claude chat on the web, desktop, iPad or phone, paste the layout into your account's instructions: [chat-instructions.md](chat-instructions.md) has the text and where it goes.
+
 ## Develop
 
 ```
