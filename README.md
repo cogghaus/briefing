@@ -7,12 +7,12 @@ Every reply follows the same layout. What you need is always on top; the detail 
 | Part | When it shows |
 | --- | --- |
 | READ FIRST | Only when something must be understood before anything else: an earlier mistake, data at risk, something that cannot be undone |
-| SUMMARY | Always, with the outcome: done, partial, waiting, blocked, failed, running or answer |
+| SUMMARY | Always, with the outcome: done, partial, waiting, blocked, failed, running or answer; a state table when two or more workstreams are running |
 | ANSWERS | When a question needs more than the summary |
 | REQUIRES YOUR ATTENTION | Only when you must decide or do something. Questions carry IDs (K1, K2...) and are repeated every reply until answered; steps say where they run (machine, tool, user, admin) |
 | SLIPS | When Claude broke one of your rules or a guard stopped it; leaked secrets are marked |
-| NEXT | Always |
-| WHAT I DID | Folded: one line per action, and what is not verified |
+| NEXT | Always; for unattended work, when it stops |
+| WHAT I DID | Folded: what happened (findings and decisions, with why and what is still open), then an audit trail of one line per action |
 | FACTS | Folded: what each ask rests on, checked or marked as inference |
 
 ## What it does

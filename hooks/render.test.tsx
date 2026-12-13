@@ -72,6 +72,29 @@ test('what I did starts folded and opens on a press', async ($, on) => {
   await ui.unmount()
 })
 
+test('an opened what I did draws nested bullets and the audit trail', async ($, on) => {
+  engine(on)
+  const text = [
+    '### 🎯 SUMMARY (done)',
+    'The cache is fixed.',
+    '',
+    '### ✅ WHAT I DID',
+    'Glance: 2 actions, 2 verified. Production: no.',
+    '**What happened**',
+    '- The cache kept stale pages.',
+    '  - Why: the expiry was in seconds, read as minutes.',
+    '',
+    '**Audit trail**',
+    '- Commit abc1234 on fix-cache.',
+  ].join('\n')
+  const ui = await $.ui.mount({ ...MESSAGE, surface: 'desktop', props: { text, isFirstOfReply: true } })
+  await ui.press({ key: 'm1:did' })
+  const body = await ui.find({ type: 'Markdown', text: /Audit trail/ })
+  expect(body?.text).toMatch(/ {2}- Why: the expiry/)
+  expect(body?.text).toMatch(/Commit abc1234/)
+  await ui.unmount()
+})
+
 test('the terminal and plain replies are left to the engine', async ($, on) => {
   engine(on)
   const term = await $.ui.mount({ ...MESSAGE, surface: 'terminal', props: { text: REPLY, isFirstOfReply: true } })
